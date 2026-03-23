@@ -83,7 +83,7 @@ export class CreateInstanceAiTables1773000000000 implements ReversibleMigration 
 				column('runId').varchar().primary.notNull,
 				column('workflowName').varchar().primary.notNull,
 				column('resourceId').varchar(),
-				column('snapshot').binary.notNull,
+				column('snapshot').text.notNull,
 			)
 			.withIndexOn('workflowName').withTimestamps;
 	}
