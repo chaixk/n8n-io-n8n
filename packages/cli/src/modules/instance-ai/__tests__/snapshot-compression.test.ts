@@ -20,23 +20,23 @@ describe('snapshot-compression', () => {
 		},
 	};
 
-	it('should round-trip compress and decompress', () => {
-		const compressed = compressSnapshot(sampleSnapshot);
-		const decompressed = decompressSnapshot(compressed);
+	it('should round-trip compress and decompress', async () => {
+		const compressed = await compressSnapshot(sampleSnapshot);
+		const decompressed = await decompressSnapshot(compressed);
 
 		expect(decompressed).toEqual(sampleSnapshot);
 	});
 
-	it('should produce valid gzip output (magic bytes 0x1f 0x8b)', () => {
-		const compressed = compressSnapshot(sampleSnapshot);
+	it('should produce valid gzip output (magic bytes 0x1f 0x8b)', async () => {
+		const compressed = await compressSnapshot(sampleSnapshot);
 
 		expect(compressed[0]).toBe(0x1f);
 		expect(compressed[1]).toBe(0x8b);
 	});
 
-	it('should achieve meaningful size reduction', () => {
+	it('should achieve meaningful size reduction', async () => {
 		const json = JSON.stringify(sampleSnapshot);
-		const compressed = compressSnapshot(sampleSnapshot);
+		const compressed = await compressSnapshot(sampleSnapshot);
 
 		expect(compressed.length).toBeLessThan(json.length * 0.8);
 	});

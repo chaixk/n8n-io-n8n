@@ -148,6 +148,7 @@ import { ChangeWorkflowPublishedVersionFKsToRestrict1772619247762 } from '../com
 import { AddTypeToChatHubSessions1772700000000 } from '../common/1772700000000-AddTypeToChatHubSessions';
 import { CreateInstanceAiTables1773000000000 } from '../common/1773000000000-CreateInstanceAiTables';
 import { CompressWorkflowSnapshots1774000000000 } from '../common/1774000000000-CompressWorkflowSnapshots';
+import { AddStatusToWorkflowSnapshots1775000000000 } from '../common/1775000000000-AddStatusToWorkflowSnapshots';
 import type { Migration } from '../migration-types';
 
 const sqliteMigrations: Migration[] = [
@@ -301,6 +302,7 @@ const sqliteMigrations: Migration[] = [
 	AddTypeToChatHubSessions1772700000000,
 	CreateInstanceAiTables1773000000000,
 	CompressWorkflowSnapshots1774000000000,
+	AddStatusToWorkflowSnapshots1775000000000,
 ];
 
 export { sqliteMigrations };

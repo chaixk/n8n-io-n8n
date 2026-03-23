@@ -1,14 +1,18 @@
-import { gzipSync, gunzipSync } from 'fflate';
+import { jsonParse } from 'n8n-workflow';
+import { promisify } from 'node:util';
+import { gzip, gunzip } from 'node:zlib';
+
+const gzipAsync = promisify(gzip);
+const gunzipAsync = promisify(gunzip);
 
 const GZIP_LEVEL = 6;
 
-export function compressSnapshot(snapshot: unknown): Buffer {
+export async function compressSnapshot(snapshot: unknown): Promise<Buffer> {
 	const json = JSON.stringify(snapshot);
-	const compressed = gzipSync(new TextEncoder().encode(json), { level: GZIP_LEVEL });
-	return Buffer.from(compressed);
+	return await gzipAsync(Buffer.from(json), { level: GZIP_LEVEL });
 }
 
-export function decompressSnapshot<T>(data: Buffer): T {
-	const decompressed = gunzipSync(new Uint8Array(data));
-	return JSON.parse(new TextDecoder().decode(decompressed)) as T;
+export async function decompressSnapshot<T>(data: Buffer): Promise<T> {
+	const decompressed = await gunzipAsync(data);
+	return jsonParse<T>(decompressed.toString());
 }
